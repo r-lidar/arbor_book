@@ -235,4 +235,5 @@ see <- find_seeds(las, params)
 las <- segment_instance(las, see, params)
 las <- flag_small_trees(las, max_height = 2)
 las <- flag_buffer(las, see, -10)
+las <- colorize_tree(las) # optionnal
 ```
