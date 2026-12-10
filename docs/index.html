@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Jean-Romain Roussel">
-<meta name="dcterms.date" content="2026-11-02">
+<meta name="dcterms.date" content="2026-12-10">
 <meta name="description" content="A comprehensive guide to LiDAR data processing, tree segmentation, and structural analysis in R.">
 
 <title>Arbor: The Complete R Tutorial Book</title>
@@ -303,7 +303,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 2, 2026</p>
+      <p class="date">December 10, 2026</p>
     </div>
   </div>
   
@@ -318,6 +318,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><a href="https://r-lidar.com"> <img src="figures/r-lidar.png" style="float: right; width:150px; margin-left: 1em;"> </a></p>
 <p>Recent book update</p>
 <ul>
+<li>2026-12-08: Added information about allometry registration in <a href="qsm.html#sec-edgecases" class="quarto-xref"><span>7.7 Non-measurable Trees - edge cases</span></a></li>
 <li>2026-09-26: Added section <a href="qsm.html#sec-flowchart" class="quarto-xref"><span>7.11 QSM Algorithm Flow</span></a> with in depth explanation of the QSM module flowchart.</li>
 <li>2026-09-23: Added section <a href="qsf.html#sec-log" class="quarto-xref"><span>8.2 QSF Log Analysis</span></a> with in depth explanation how to manage logging messages after using <code>qsf</code> with <code>qsf_log()</code> and <code>qsf_filter()</code></li>
 <li>2026-09-17: Added details on trees excluded by the <code>qsf()</code> function. It was unclear to users why <code>qsf()</code> does not compute QSMs for all trees. See section <a href="qsf.html" class="quarto-xref"><span>8&nbsp; Quantitative Structure Forest</span></a>.</li>
@@ -881,7 +882,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   </div>
 </nav>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"selector":".lightbox","loop":false,"closeEffect":"zoom","descPosition":"bottom","openEffect":"zoom"});
+<script>var lightboxQuarto = GLightbox({"descPosition":"bottom","closeEffect":"zoom","selector":".lightbox","openEffect":"zoom","loop":false});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {

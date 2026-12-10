@@ -683,9 +683,9 @@ This is effectively a hybrid approach that provides a reasonable compromise. It 
 <section id="data-loading" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="data-loading"><span class="header-section-number">3.5</span> Data Loading</h2>
 <p>This brings us to the first line of code for loading the data:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>las <span class="ot">&lt;-</span> <span class="fu">readTLS</span>(file, <span class="at">select =</span> <span class="st">"xyz"</span>, <span class="at">filter=</span> <span class="st">"-keep_random_fraction 0.25"</span>)</span>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>las <span class="ot">&lt;-</span> <span class="fu">read_tls</span>(file, <span class="at">select =</span> <span class="st">"xyz"</span>, <span class="at">filter=</span> <span class="st">"-keep_random_fraction 0.25"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>las <span class="ot">&lt;-</span> <span class="fu">hybrid_homogeneization</span>(las)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Using <code>readTLS()</code> is recommended. It sorts the point cloud so that points that are spatially close are also stored close together in memory. This significantly improves computation time by reducing L1 cache misses and pointer indirection (technical details appreciated by computer enthusiasts).</p>
+<p>Using <code>read_tls()</code> is recommended. It decodes LAZ files in parallel and sorts the point cloud so that points that are spatially close are also stored close together in memory. This significantly improves computation time by reducing L1 cache misses and pointer indirection (technical details appreciated by computer enthusiasts).</p>
 <p>The fraction of points to retain depends on the original point cloud, but <strong>25%</strong> is a good starting point. The function <code>hybrid_homogeneization()</code> then aims to homogenize the data as effectively as possible. When the forest is well sampled up to the canopy top, we can be more aggressive and discard more points. However, if the scene suffers from very low sampling near the apexes, it may be better to retain more points before applying spatial sampling. Remember, no solution is perfect, all are <strong>trade-offs</strong>.</p>
 <!--::: {.callout-note}
 Homogenization using a spatial approach (hybrid, in this case) is **crucial**! It ensures that any dataset, no matter where it comes from, ends up with approximately the same point spacing. This is a key principle of `Arbor`.  
@@ -708,7 +708,7 @@ In point cloud processing, algorithm parameters strongly depend on local density
 <section id="function-list" class="level3" data-number="3.7.1">
 <h3 data-number="3.7.1" class="anchored" data-anchor-id="function-list"><span class="header-section-number">3.7.1</span> Function List</h3>
 <ul>
-<li><code>readTLS()</code>: read LAS/LAZ file and perform on-the-fly random decimation without loading any useless point in memory</li>
+<li><code>read_tls()</code>: read LAS/LAZ file and perform on-the-fly random decimation without loading any useless point in memory</li>
 <li><code>hybrid_homogeneization()</code>: performs a custom homogenization with re-injection of random points to preserve local variations of density</li>
 </ul>
 </section>
@@ -720,7 +720,7 @@ In point cloud processing, algorithm parameters strongly depend on local density
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>params <span class="ot">&lt;-</span> arbor_parameters_default</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>filter <span class="ot">&lt;-</span> <span class="st">"-keep_random_fraction 0.25"</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>las <span class="ot">&lt;-</span> <span class="fu">readTLS</span>(file, <span class="at">select =</span> <span class="st">"xyz"</span>, <span class="at">filter =</span> filter)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>las <span class="ot">&lt;-</span> <span class="fu">read_tls</span>(file, <span class="at">select =</span> <span class="st">"xyz"</span>, <span class="at">filter =</span> filter)</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>las <span class="ot">&lt;-</span> <span class="fu">hybrid_homogeneization</span>(las)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 
 
@@ -1161,7 +1161,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   </div>
 </nav>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"selector":".lightbox","closeEffect":"zoom","openEffect":"zoom","descPosition":"bottom","loop":false});
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","openEffect":"zoom","selector":".lightbox","loop":false,"descPosition":"bottom"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {

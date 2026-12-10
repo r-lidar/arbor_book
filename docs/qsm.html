@@ -516,12 +516,13 @@ Important
 <h2 data-number="7.7" class="anchored" data-anchor-id="sec-edgecases"><span class="header-section-number">7.7</span> Non-measurable Trees - edge cases</h2>
 <p>In some very specific cases, however, this approach reaches its limits. For example, we modeled a cacao plantation in Cameroon where the trees are heavily managed and differ substantially from those represented in the Griese et al.&nbsp;model. Typically, a 5 m tall tree may have a diameter of 12 cm, whereas the Griese et al.&nbsp;model predicts approximately 4.5 cm, an underestimation by a factor of about 2.5 to 3. Moreover, all the trees are approximately 5 m tall. As a consequence, most trees are incorrectly flagged as non-measurable and are therefore not measured using the standard QSM pipeline.</p>
 <p>Overall the approach described in previous section may fall short in non-forested areas such as plantations of fruit trees, urban areas, heavily managed trees where small trees can become particularly big compared to typical forest trees of the same height that compete differently for ressources.</p>
-<p>In such cases, parameter tuning becomes mandatory. Users can select an alternative allometric model, lower the minimum detectable DBH or scale one existing model. For the cacao plantation we scaled Griese’s model by a factor of 2.5. Again, the accuracy of the model is <strong>NOT</strong> critical. We simply scaled the Griese et al.&nbsp;model to ensure that measurable trees are no longer excluded.</p>
+<p>In such cases, parameter tuning becomes mandatory. Users can select an alternative allometric model, lower the minimum detectable DBH or scale one existing model. For the cacao plantation we scaled Griese’s model by a factor of 2.5. Again, the accuracy of the model is <strong>NOT</strong> critical. We simply scaled the Griese et al.&nbsp;model to ensure that measurable trees are no longer excluded. Users can also register their own allometry models.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>params<span class="sc">$</span>qsm<span class="sc">$</span>allometry_name <span class="ot">=</span> <span class="st">"Griese2025"</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>params<span class="sc">$</span>qsm<span class="sc">$</span>allometry_scale <span class="ot">=</span> <span class="fl">2.5</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>params<span class="sc">$</span>qsm<span class="sc">$</span>min_measurable_dbh <span class="ot">=</span> <span class="fl">0.04</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">available_allometries</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">available_allometries</span>()</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">allometry_register</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="sec-broketree" class="level2" data-number="7.8">
 <h2 data-number="7.8" class="anchored" data-anchor-id="sec-broketree"><span class="header-section-number">7.8</span> Broken Trees</h2>
@@ -678,7 +679,7 @@ Tip
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>params<span class="sc">$</span>global<span class="sc">$</span>cut_above_ground <span class="ot">=</span> <span class="fl">0.25</span></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>filter <span class="ot">&lt;-</span> <span class="st">"-keep_random_fraction 0.25"</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>las <span class="ot">&lt;-</span> <span class="fu">readTLS</span>(file, <span class="at">select =</span> <span class="st">"xyz"</span>, <span class="at">filter =</span> filter)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>las <span class="ot">&lt;-</span> <span class="fu">read_tls</span>(file, <span class="at">select =</span> <span class="st">"xyz"</span>, <span class="at">filter =</span> filter)</span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>las <span class="ot">&lt;-</span> <span class="fu">hybrid_homogeneization</span>(las)</span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>las <span class="ot">&lt;-</span> <span class="fu">segment_ground</span>(las)</span>
@@ -1135,7 +1136,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   </div>
 </nav>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","selector":".lightbox","loop":false,"openEffect":"zoom","descPosition":"bottom"});
+<script>var lightboxQuarto = GLightbox({"loop":false,"openEffect":"zoom","descPosition":"bottom","selector":".lightbox","closeEffect":"zoom"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
