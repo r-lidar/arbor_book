@@ -225,7 +225,7 @@ params <- arbor_parameters_default
 params$global$cut_above_ground = 0.25
 filter <- "-keep_random_fraction 0.25"
 
-las <- readTLS(file, select = "xyz", filter = filter)
+las <- read_tls(file, select = "xyz", filter = filter)
 
 las <- hybrid_homogeneization(las)
 las <- segment_ground(las)

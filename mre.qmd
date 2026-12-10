@@ -37,7 +37,7 @@ file <- "PRF193.laz"
 filter <- "" 
 
 par <- arbor_parameters_default
-las <- readTLS(file, select = "xyz", filter = filter)
+las <- read_tls(file, select = "xyz", filter = filter)
 
 t0  <- Sys.time()
 las <- hybrid_homogeneization(las)
@@ -79,7 +79,7 @@ file <- "StA.laz"
 filter <- "-keep_random_fraction 0.4" 
 
 par <- arbor_parameters_default
-las <- readTLS(file, select = "xyz", filter = filter)
+las <- read_tls(file, select = "xyz", filter = filter)
 
 t0  <- Sys.time()
 las <- hybrid_homogeneization(las)

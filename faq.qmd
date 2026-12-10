@@ -9,7 +9,7 @@ Arbor expects point cloud prepared by Arbor that were segmented (semantic) by Ar
 
 
 ```r
-tree <- lidR::readTLS(x, select = "xyz", filter = "-keep_random_fraction 0.4")
+tree <- lidR::read_tls(x, select = "xyz", filter = "-keep_random_fraction 0.4")
 tree <- hybrid_homogeneization(tree)
 tree <- add_single_tree_ground(tree)
 tree <- segment_ground(tree)
@@ -21,7 +21,7 @@ qsm  <- qsm(tree)
 If the individual tree already contains exclusively wood (foliage removed) it is even easier. We don't need fake ground.
 
 ```r
-tree <- lidR::readTLS(x, select = "xyz", filter = "-keep_random_fraction 0.4")
+tree <- lidR::read_tls(x, select = "xyz", filter = "-keep_random_fraction 0.4")
 tree <- hybrid_homogeneization(tree)
 tree <- lidR::add_attribute(tree, 0L, "foliage")
 tree <- lidR::add_attribute(tree, tree$Z - min(tree$Z), "hag")
@@ -31,7 +31,7 @@ tree <- lidR::add_attribute(tree, tree$Z - min(tree$Z), "hag")
 
 > Our dataset is already voxel-decimated at 1 cm, which is discouraged in this book. We do not have access to the raw point cloud. Can we still work with these data?
 
-You are more likely to obtain acceptable results with TLS data than with MLS. Read the point cloud without applying additional read-time decimation (`readTLS(x, select = "xyz")`).
+You are more likely to obtain acceptable results with TLS data than with MLS. Read the point cloud without applying additional read-time decimation (`read_tls(x, select = "xyz")`).
 
 However, performance may be reduced compared with our recommended pipeline, particularly for instance segmentation, as some structural information has already been lost through prior voxel decimation. Any benchmarking or comparison should therefore clearly acknowledge this limitation and avoid directly comparing results with benchmarks or claims reported in this book that were obtained from our decimation pipeline.
 

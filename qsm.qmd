@@ -302,7 +302,7 @@ In some very specific cases, however, this approach reaches its limits. For exam
 
 Overall the approach described in previous section may fall short in non-forested areas such as plantations of fruit trees, urban areas, heavily managed trees where small trees can become particularly big compared to typical forest trees of the same height that compete differently for ressources.
 
-In such cases, parameter tuning becomes mandatory. Users can select an alternative allometric model, lower the minimum detectable DBH or scale one existing model. For the cacao plantation we scaled Griese's model by a factor of 2.5. Again, the accuracy of the model is **NOT** critical. We simply scaled the Griese et al. model to ensure that measurable trees are no longer excluded.
+In such cases, parameter tuning becomes mandatory. Users can select an alternative allometric model, lower the minimum detectable DBH or scale one existing model. For the cacao plantation we scaled Griese's model by a factor of 2.5. Again, the accuracy of the model is **NOT** critical. We simply scaled the Griese et al. model to ensure that measurable trees are no longer excluded. Users can also register their own allometry models.
 
 ```r
 params$qsm$allometry_name = "Griese2025"
@@ -310,6 +310,7 @@ params$qsm$allometry_scale = 2.5
 params$qsm$min_measurable_dbh = 0.04
 
 available_allometries()
+allometry_register()
 ```
 
 ## Broken Trees {#sec-broketree}
@@ -457,7 +458,7 @@ params <- arbor_parameters_default
 params$global$cut_above_ground = 0.25
 filter <- "-keep_random_fraction 0.25"
 
-las <- readTLS(file, select = "xyz", filter = filter)
+las <- read_tls(file, select = "xyz", filter = filter)
 
 las <- hybrid_homogeneization(las)
 las <- segment_ground(las)

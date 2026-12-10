@@ -602,11 +602,11 @@ This is effectively a hybrid approach that provides a reasonable compromise. It 
 This brings us to the first line of code for loading the data:
 
 ```r
-las <- readTLS(file, select = "xyz", filter= "-keep_random_fraction 0.25")
+las <- read_tls(file, select = "xyz", filter= "-keep_random_fraction 0.25")
 las <- hybrid_homogeneization(las)
 ```
 
-Using `readTLS()` is recommended. It sorts the point cloud so that points that are spatially close are also stored close together in memory. This significantly improves computation time by reducing L1 cache misses and pointer indirection (technical details appreciated by computer enthusiasts).
+Using `read_tls()` is recommended. It decodes LAZ files in parallel and sorts the point cloud so that points that are spatially close are also stored close together in memory. This significantly improves computation time by reducing L1 cache misses and pointer indirection (technical details appreciated by computer enthusiasts).
 
 The fraction of points to retain depends on the original point cloud, but **25%** is a good starting point. The function `hybrid_homogeneization()` then aims to homogenize the data as effectively as possible.  When the forest is well sampled up to the canopy top, we can be more aggressive and discard more points. However, if the scene suffers from very low sampling near the apexes, it may be better to retain more points before applying spatial sampling. Remember, no solution is perfect, all are **trade-offs**.
 
@@ -635,7 +635,7 @@ By subsequently reading only 40-50% of this pre-decimated file, you can signific
 
 ### Function List
 
-- `readTLS()`: read LAS/LAZ file and perform on-the-fly random decimation without loading any useless point in memory
+- `read_tls()`: read LAS/LAZ file and perform on-the-fly random decimation without loading any useless point in memory
 - `hybrid_homogeneization()`: performs a custom homogenization with re-injection of random points to preserve local variations of density
 
 ### Full Code
@@ -647,6 +647,6 @@ library(arbor)
 params <- arbor_parameters_default
 filter <- "-keep_random_fraction 0.25"
 
-las <- readTLS(file, select = "xyz", filter = filter)
+las <- read_tls(file, select = "xyz", filter = filter)
 las <- hybrid_homogeneization(las)
 ```
