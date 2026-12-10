@@ -19,11 +19,9 @@ An independent validation conducted by Natural Resources Canada ([Laurentian For
 
 All results were produced using a fully automated, unsupervised processing pipeline. This constitutes a real-world production test, as it reflects end-to-end processing with Arbor on field data without manual intervention.
 
-::: {.callout-caution}
-This independent validation study has been submitted to a peer-reviewed journal and is currently under review for publication. In accordance with the authors of the study, the detailed validation results are not disclosed in this book at this stage. The results will be made publicly available once the manuscript has been accepted for publication and are consequently blurred in the image below.
-:::
+![](figures/chap_result/Vandendale_latest.jpeg)
 
-![](figures/chap_result/Vandendale_latest_censored.jpeg)
+> Vandendaele, B., Roussel, J.-R., Havreljuk, F., Woods, M. E., Fournier, R. A., Bédard, S., & Côté, J.-F. (2026). Evaluation of an automated mobile laser scanning workflow for merchantable tree volume estimation in northern hardwood stands. Forestry: An International Journal of Forest Research, accepted - in press. [https://doi.org/10.1093/forestry/cpag115](https://doi.org/10.1093/forestry/cpag115)
 
 ## Demol (2021)
 
